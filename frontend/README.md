@@ -1,78 +1,48 @@
-# React + TypeScript + Vite
+# Yaadein frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend uses React, TypeScript, and Vite. From this directory:
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite serves the app at the local URL it prints (usually `http://localhost:5173`).
+The default mock API keeps family spaces, photos, and stories in memory for
+the current browser tab. Refreshing or closing the tab clears demo data.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+To configure the mock API explicitly, copy `.env.example` to `.env.local`:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```dotenv
+VITE_USE_MOCK_API=true
+VITE_API_BASE_URL=http://localhost:8000
+```
 
+Set `VITE_USE_MOCK_API=false` to send requests to the backend. A family link
+uses `GET /api/families/{familyToken}` to reload its elder link, in addition to
+the endpoints listed in the project API contract. `VITE_API_BASE_URL` may be
+left empty when the frontend and backend share an origin.
+
+## Try the mock flow
+
+1. On `/`, create a family space.
+2. Add a photo and optional caption from the family album.
+3. Use **Preview elder view** to keep the in-memory demo in the same tab.
+4. Start the conversation, allow microphone access, and record a response.
+5. Complete the follow-up questions, review the demo story, then send it.
+6. Return to the family link to open the story and send a text or voice question.
+
+The mock does not transcribe or synthesize audio, or produce a real story or
+translation. It uses browser speech playback when available and clearly marked
+demo story text. As mock data exists only in page memory, a copied elder link
+opened in another tab or after a page reload cannot access that demo family.
+With the backend connected, copied links work independently. The elder
+recording uses one full recording plus standalone chunks rotated every 25
+seconds.
+
+Run the frontend checks:
+
+```sh
+npm run build
+npm run lint
 ```
