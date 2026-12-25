@@ -1,5 +1,18 @@
 # Yaadein
 
+## To run
+
+1. Used react in the frontend so run the following in `/frontend`:
+
+- `npm install`
+- `npm run dev`
+
+2. Used fastapi in the backend so run the following in `/backend`:
+
+- make a .env following the .env.example
+- `uv sync`
+- `uv run uvicorn app.main:app --reload`
+
 **Every story starts the next conversation.**
 
 A voice-first web app that helps families collect and keep their elders' stories. A family member shares an old photo, the app looks at it and asks the elder about it, and the conversation becomes a story page the whole family can read and hear.
